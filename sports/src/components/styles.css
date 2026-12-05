@@ -1,0 +1,1152 @@
+/* navbar section css*/
+
+
+/* home section css start */
+/*Event Details css start*/
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.card {
+  position: relative;
+  border-radius: 1rem;
+  background: #e0e0e0;
+  padding: 2px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    #e0e0e0,
+    #d35d38
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: spin 3s linear infinite;
+}
+
+.card::after {
+  content: var(--card-title, "Event Details");
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.15rem 0.75rem;
+  background-color: #e0e0e0;
+  border: 1px solid #D35D38;
+  border-radius: 2rem;
+  font-weight: 500;
+  color: #2a2a2a;
+  z-index: 10;
+  width: 8rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes spin {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+
+
+
+/* Underline */
+
+.underline-accent {
+  text-decoration-color: #D35D38 !important;
+}
+/*Event Details css end*/
+
+/* home section css end */
+
+/* menu icon css start */
+.burger {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  cursor: pointer;
+  transition: 300ms;
+  border-radius: 10px;
+}
+.burger input[type="checkbox"] {
+  appearance: none;
+  transition: 300ms;
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  transition: 300ms;
+  transform-origin: center center;
+}
+
+.burger::before {
+  transform: translateY(8px);
+}
+.burger::after {
+  transform: translateY(-8px);
+}
+.burger .line,
+.burger::before,
+.burger::after {
+  width: 25px;
+  height: 2.1px;
+  display: block;
+  background-color: black;
+  border-radius: 5px;
+  position: absolute;
+}
+
+.burger .line:checked {
+  width: 0;
+  transition-delay: 100ms;
+}
+.burger:has(.line:checked)::before {
+  animation: animation1 400ms ease-out 0s 1 both;
+}
+.burger:has(.line:checked)::after {
+  animation: animation2 400ms ease-out 0s 1 both;
+}
+
+.burger:hover {
+  background: #aeaeae;
+  border-radius: 50%;
+}
+
+.burger:hover .line,
+.burger:hover::before,
+.burger:hover::after {
+  background: #e8e8e8;
+}
+
+.burger:active {
+  scale: 0.95;
+}
+@keyframes animation1 {
+  0% {
+    transform: translateY(8px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(45deg);
+  }
+}
+@keyframes animation2 {
+  0% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(-45deg);
+  }
+}
+
+/* menu icon css end */
+.nav-links.get-started-btn {
+    margin-left: 30px;
+    background: #e03a3c;
+    color: #fff;
+    border-radius: 4px;
+    padding: 8px 25px;
+    white-space: nowrap;
+    transition: 0.3s;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+  }
+  
+  .nav-links.get-started-btn:hover {
+    background: #111111;
+    color: #fff;
+  }
+  
+  @media (max-width: 992px) {
+    .get-started-btn {
+      margin: 0 15px 0 0;
+      padding: 6px 18px;
+    }
+  }
+
+/* navbar section css end*/
+/* hero section css start*/
+
+
+/* hero section css end */
+
+/*Counts section css start */
+
+/* what are u buttons start */
+
+
+.what-r-u-btns {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+    white-space: nowrap;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+
+
+.what-r-u-btns div a {
+    width: 100%;
+    height: 100%;
+    color: #11141c;
+    background-color: #fff;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 200;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+    border-radius: 3px;
+    transform: skew(-10deg);
+    font-family: helvetica_neuebold;
+}
+/* what are u buttons end*/
+
+/*Counts section css end */
+
+
+
+/* sponsers section css start*/
+ 
+.testimonials .testimonials-carousel,
+.testimonials .testimonials-slider {
+  overflow: hidden;
+}
+
+/* sponser section and rules section title start*/
+.section-title {
+    text-align: center;
+    padding-bottom: 30px;
+    position: relative;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    position: relative;
+}
+.section-title h2::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: #e03a3c;
+    bottom: 0;
+    left: calc(50% - 25px);
+}
+
+/* sponser section and rules section title  end*/
+
+.testimonials .testimonial-item {
+  box-sizing: content-box;
+  padding: 30px;
+  margin: 30px 15px;
+  min-height: 100px;
+  box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  background: #fff;
+  border-radius: 15px;
+}
+
+.testimonials .testimonial-item .testimonial-img {
+  width: 90px;
+  border-radius: 10px;
+  border: 6px solid #fff;
+  float: left;
+  margin: 0 10px 0 0;
+}
+
+.testimonials .testimonial-item h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 25px 0 5px 0;
+  color: #111;
+}
+
+.testimonials .testimonial-item h4 {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+}
+
+.testimonials .testimonial-item .quote-icon-left,
+.testimonials .testimonial-item .quote-icon-right {
+  color: #fceaea;
+  font-size: 26px;
+}
+
+.testimonials .testimonial-item .quote-icon-left {
+  display: inline-block;
+  left: -5px;
+  position: relative;
+}
+
+.testimonials .testimonial-item .quote-icon-right {
+  display: inline-block;
+  right: -5px;
+  position: relative;
+  top: 10px;
+}
+
+.testimonials .testimonial-item p {
+  font-style: italic;
+  margin: 30px auto 15px auto;
+}
+
+.testimonials .swiper-pagination {
+  margin-top: 20px;
+  position: relative;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background-color: #fff;
+  opacity: 1;
+  border: 1px solid #e03a3c;
+}
+
+.testimonials .swiper-pagination .swiper-pagination-bullet-active {
+  background-color: #e03a3c;
+}
+
+/* Rules section css */
+
+/* Rules section css end */
+
+/* login css start */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+  background: #f5f5f5;
+}
+
+.login-form {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* login css end */
+
+/* events table  start*/
+.event-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.event-list-header,
+.event-card {
+  display: grid;
+  grid-template-columns: 60px 1.5fr 0.7fr 1fr 1fr 1fr 1fr;
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.event-list-header {
+  background: #ddd;
+  font-weight: bold;
+}
+
+.register-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.register-btn:hover {
+  background-color: #0056b3;
+}
+
+
+/* events table  end*/
+
+
+/* toggle css start */
+
+.language-toggle-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  width: 100px;
+  min-width: 100px;
+}
+
+.language-toggle {
+  position: relative;
+  width: 88px;
+  height: 32px;
+  background: linear-gradient(180deg, #f8f8f8, #e8e8e8);
+  border: 2px solid #D35D38;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+  0 -0.5px 0 0 rgba(0, 0, 0, 0.1) inset,
+  0 -0.5em 0.5em -0.5em rgba(0, 0, 0, 0.3) inset,
+  0 0 0 2px #f5eadbf4;   
+  overflow: hidden;
+  padding-right: 2px;
+}
+
+/* .language-toggle:hover {
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.15),
+    0 3px 6px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+} */
+
+.language-toggle:active {
+  transform: translateY(0px);
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.toggle-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.toggle-text {
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.english-text {
+  color: #222;
+}
+
+.kannada-text {
+  color: #222;
+}
+
+/* Slider background */
+.language-toggle::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 4px);
+  height: calc(100% - 4px);
+  background: linear-gradient(145deg, #e65a4a, #c94a3a);
+  border-radius: 6px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -3px -3px 5px rgba(255, 255, 255, .5),
+  3px 3px 5px rgba(0, 0, 0, .25);
+transition: .3s ease-in-out;
+  /* z-index: 1; */
+}
+
+/* English state */
+.language-toggle.english::before {
+  left: 2px;
+}
+
+.language-toggle.english .english-text {
+  color: #F0F0F0;
+}
+
+.language-toggle.english .kannada-text {
+  color: #222;
+}
+
+/* Kannada state */
+.language-toggle.kannada::before {
+  left: calc(50% + 2px);
+}
+
+.language-toggle.kannada .english-text {
+  color: #222;
+}
+
+.language-toggle.kannada .kannada-text {
+  color: #F0F0F0;
+}
+
+/* Responsive design for different screen sizes */
+@media (max-width: 1024px) {
+  .language-toggle-container {
+    width: 90px;
+    min-width: 90px;
+    padding: 5px;
+  }
+  
+  .language-toggle {
+    width: 86px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  
+  .language-toggle::before {
+    width: calc(50% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 5px;
+  }
+  
+  .language-toggle.kannada::before {
+    left: calc(50% + 2px);
+  }
+  
+  .toggle-text {
+    font-size: 13px;
+  }
+  
+  .toggle-slider {
+    padding: 0 7px;
+  }
+}
+
+@media (max-width: 768px) {
+  .language-toggle-container {
+    width: 92px;
+    min-width: 92px;
+    padding: 5px;
+  }
+  
+  .language-toggle {
+    width: 80px;
+    height: 30px;
+    border-radius: 8px;
+    padding-left: 2px;
+  }
+  
+  .language-toggle::before {
+    width: calc(50% - 3px);
+    height: calc(100% - 4px);
+    border-radius: 5px;
+  }
+  
+  .language-toggle.kannada::before {
+    left: calc(50% + 2px);
+  }
+  
+  .toggle-text {
+    font-size: 12px;
+  }
+  
+  .toggle-slider {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .language-toggle-container {
+    width: 80px;
+    min-width: 80px;
+    padding: 4px;
+  }
+  
+  .language-toggle {
+    width: 80px;
+    height: 32px;
+    border-radius: 7px;
+    padding-left: 2px;
+  }
+  
+  .language-toggle::before {
+    width: calc(50% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 4px;
+  }
+  
+  .language-toggle.kannada::before {
+    left: calc(50% + 2px);
+  }
+  
+  .toggle-text {
+    font-size: 11px;
+  }
+  
+  .toggle-slider {
+    padding: 0 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-toggle-container {
+    width: 78px;
+    min-width: 78px;
+    padding: 4px;
+  }
+  
+  .language-toggle {
+    width: 76px;
+    height: 30px;
+    border-radius: 6px;
+    padding-left: 2px;
+  }
+  
+  .language-toggle::before {
+    width: calc(50% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 4px;
+  }
+  
+  .language-toggle.kannada::before {
+    left: calc(50% + 2px);
+  }
+  
+  .toggle-text {
+    font-size: 10px;
+  }
+  
+  .toggle-slider {
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 400px) {
+  .language-toggle-container {
+    width: 70px;
+    min-width: 70px;
+    padding: 3px;
+    font-size: 80px;
+  }
+  
+  .language-toggle {
+    width: 74px;
+    height: 28px;
+    border-radius: 6px;
+    padding-left: 2px;
+  }
+  
+  .language-toggle::before {
+    width: calc(50% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 3px;
+  }
+  
+  .language-toggle.kannada::before {
+    left: calc(50% + 2px);
+  }
+  
+  .toggle-text {
+    font-size: 9px;
+  }
+  
+  .toggle-slider {
+    padding: 0 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .language-toggle-container {
+    width: 60px;
+    min-width: 60px;
+    padding: 3px;
+  }
+  
+  .language-toggle {
+    width: 70px;
+    height: 25px;
+    border-radius: 5px;
+    padding-left: 2px;
+  }
+  
+  .language-toggle::before {
+    width: calc(50% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 3px;
+  }
+  
+  .language-toggle.kannada::before {
+    left: calc(50% + 2px);
+  }
+  
+  .toggle-text {
+    font-size: 8px;
+  }
+  
+  .toggle-slider {
+    padding: 0 3px;
+  }
+}
+
+@media (max-width: 320px) {
+  .language-toggle-container {
+    width: 50px;
+    min-width: 50px;
+    padding: 2px;
+  }
+  
+  .language-toggle {
+    width: 68px;
+    height: 25px;
+    border-radius: 4px;
+    padding-left: 2px;
+  }
+  
+  .language-toggle::before {
+    width: calc(50% - 4px);
+    height: calc(100% - 4px);
+    border-radius: 2px;
+  }
+  
+  .language-toggle.kannada::before {
+    left: calc(50% + 2px);
+  }
+  
+  .toggle-text {
+    font-size: 8px;
+  }
+  
+  .toggle-slider {
+    padding: 2px 2px;
+  }
+}
+
+/* toggle css end */
+
+/* marquee css start */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #222;
+  color: #fff;
+  padding: 10px 0;
+  font-size: 18px;
+  font-weight: bold;
+  position: relative;
+}
+
+.marquee {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 15s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* marquee css end */
+
+/* Sports History Home Component CSS */
+.sports-history-container {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.sports-history-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sports-history-header h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sports-history-header p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.year-scroll-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(145deg, #e03a3c, #c0392b);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(224, 58, 60, 0.3);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-arrow:hover {
+  background: linear-gradient(145deg, #c0392b, #a93226);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(224, 58, 60, 0.4);
+}
+
+.scroll-arrow-left {
+  left: -25px;
+}
+
+.scroll-arrow-right {
+  right: -25px;
+}
+
+.year-scroll-wrapper {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1rem 0;
+  margin: 0 1rem;
+  position: relative;
+}
+
+
+.year-scroll-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.year-scroll-content {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  min-width: max-content;
+}
+
+.year-card {
+  min-width: 120px;
+  padding: 1rem;
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.year-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.year-card:hover::before {
+  left: 100%;
+}
+
+.year-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #e03a3c;
+}
+
+.year-card.selected {
+  background: linear-gradient(145deg, #e03a3c, #c0392b);
+  color: white;
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(224, 58, 60, 0.4);
+  border-color: #a93226;
+}
+
+.year-number {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: inherit;
+}
+
+.year-place {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.selected-event-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-card-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e03a3c;
+}
+
+.event-card-header h3 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #e03a3c;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.event-card-place {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.event-card-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.event-card-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+  border-radius: 10px;
+  border-left: 4px solid #e03a3c;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.detail-value {
+  font-weight: 500;
+  color: #e03a3c;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+  .sports-history-container {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+  
+  .sports-history-header h2 {
+    font-size: 2rem;
+  }
+  
+  .sports-history-header p {
+    font-size: 1rem;
+  }
+  
+  .year-scroll-container {
+    margin: 0 -1rem 2rem -1rem;
+  }
+  
+  .year-scroll-wrapper {
+    margin: 0;
+    padding: 0.5rem 1rem;
+  }
+  
+  .year-card {
+    min-width: 100px;
+    padding: 0.8rem;
+  }
+  
+  .year-number {
+    font-size: 1.2rem;
+  }
+  
+  .year-place {
+    font-size: 0.8rem;
+  }
+  
+  .selected-event-card {
+    padding: 1.5rem;
+  }
+  
+  .event-card-header h3 {
+    font-size: 2.5rem;
+  }
+  
+  .event-card-place {
+    font-size: 1.2rem;
+  }
+  
+  .event-card-details {
+    grid-template-columns: 1fr;
+  }
+  
+  .detail-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sports-history-container {
+    padding: 0.5rem;
+    margin: 0.25rem;
+  }
+  
+  .year-card {
+    min-width: 80px;
+    padding: 0.6rem;
+  }
+  
+  .year-number {
+    font-size: 1rem;
+  }
+  
+  .year-place {
+    font-size: 0.7rem;
+  }
+  
+  .selected-event-card {
+    padding: 1rem;
+  }
+  
+  .event-card-header h3 {
+    font-size: 2rem;
+  }
+  
+  .event-card-place {
+    font-size: 1rem;
+  }
+}
+/* Sports History Home Component CSS  end */

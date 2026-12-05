@@ -1,0 +1,238 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-arm64-openssl-1.1.x", "linux-musl-arm64-openssl-3.0.x"]
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Champion {
+  id            Int      @id @default(autoincrement())
+  temple        Mst_temple @relation(fields: [temple_id], references: [id], onDelete: Cascade)
+  temple_id     Int
+  year          Int
+  host_temple   Mst_temple @relation("HostTemple", fields: [host_temple_id], references: [id], onDelete: Cascade)
+  host_temple_id Int
+  created_at    DateTime  @default(now())
+  modified_at   DateTime  @updatedAt
+}
+
+model Ind_event_registration {
+  id              Int      @id @default(autoincrement())
+  year            Int      // NEW ✅ To separate yearly registrations
+  event           Mst_event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  event_id        Int
+  user            Profile  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id         Int
+  event_result    Mst_event_result? @relation("IndEventResultRelation", fields: [event_result_id], references: [id], onDelete: Cascade)
+  event_result_id Int?
+  created_at      DateTime  @default(now())
+  modified_at     DateTime  @updatedAt
+  is_deleted      Boolean   @default(false)
+  status          RegistrationStatus @default(PENDING)
+  performances    event_performance[]
+
+  @@unique([user_id, event_id, year], name: "unique_user_event_year")
+  @@index([event_id, status, is_deleted], name: "event_status_index")
+}
+
+enum RegistrationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model Mst_age_category {
+  id         Int     @id @default(autoincrement())
+  name       String  @unique
+  from_age   Int
+  to_age     Int
+  is_deleted Boolean @default(false)
+  events     Mst_event[]
+}
+
+model Mst_event {
+  id             Int     @id @default(autoincrement())
+  event_type     Mst_event_type @relation(fields: [event_type_id], references: [id], onDelete: Cascade)
+  event_type_id  Int
+  age_category   Mst_age_category @relation(fields: [age_category_id], references: [id], onDelete: Cascade)
+  age_category_id Int
+  gender         Gender
+  is_deleted     Boolean @default(false)
+  is_closed      Boolean @default(false)
+  registrations  Ind_event_registration[]
+  team_registrations Team_event_registration[]
+  schedules      event_schedule[]
+  performances   event_performance[]
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  MIXED
+}
+
+model Mst_event_result {
+  id            Int     @id @default(autoincrement())
+  event_type    Mst_event_type @relation(fields: [event_type_id], references: [id], onDelete: Cascade)
+  event_type_id Int
+  rank          Rank
+  points        Int
+  ind_event_registrations Ind_event_registration[] @relation("IndEventResultRelation")
+  team_event_registrations Team_event_registration[] @relation("TeamEventResultRelation")
+}
+
+enum Rank {
+  FIRST
+  SECOND
+  THIRD
+  NA
+}
+
+model Mst_event_type {
+  id               Int     @id @default(autoincrement())
+  name             String  @unique
+  type             EventType
+  participant_count Int    @default(1)
+  events           Mst_event[]
+  results          Mst_event_result[]
+}
+
+enum EventType {
+  TEAM
+  INDIVIDUAL
+}
+
+model Mst_role {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  profiles Profile[]
+  user_roles User_role[]
+}
+
+model Mst_temple {
+  id            Int     @id @default(autoincrement())
+  code          String  @unique
+  name          String
+  address       String?
+  contact_name  String?
+  contact_phone String?
+  is_deleted    Boolean @default(false)
+  created_at    DateTime  @default(now())
+  modified_at   DateTime  @updatedAt
+  champions     Champion[]
+  host_champions Champion[] @relation("HostTemple")
+  profiles      Profile[]
+  team_registrations Team_event_registration[]
+}
+
+model Profile {
+  id            Int     @id @default(autoincrement())
+  user          User?  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id       Int?   @unique
+  first_name    String
+  last_name     String?
+  email         String?
+  phone         String?
+  aadhar_number String? @unique
+  created_at    DateTime  @default(now())
+  modified_at   DateTime  @updatedAt
+  is_deleted    Boolean @default(false)
+  is_verified   Boolean @default(false)
+  temple        Mst_temple @relation(fields: [temple_id], references: [id], onDelete: Cascade)
+  temple_id     Int
+  dob           DateTime
+  gender        Gender
+  role          Mst_role @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  role_id       Int @default(1)
+  registrations Ind_event_registration[]
+}
+
+model Settings {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  value       String
+  created_at  DateTime  @default(now())
+  modified_at DateTime  @updatedAt
+}
+
+model Team_event_registration {
+  id              Int     @id @default(autoincrement())
+  year            Int      // NEW ✅ To separate yearly registrations
+  temple          Mst_temple @relation(fields: [temple_id], references: [id], onDelete: Cascade)
+  temple_id       Int
+  event_result    Mst_event_result? @relation("TeamEventResultRelation", fields: [event_result_id], references: [id], onDelete: Cascade)
+  event_result_id Int?
+  member_user_ids String?
+  created_at      DateTime  @default(now())
+  modified_at     DateTime  @updatedAt
+  is_deleted      Boolean @default(false)
+  event           Mst_event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  event_id        Int
+  status          RegistrationStatus @default(PENDING)
+}
+
+model User {
+  id         Int     @id @default(autoincrement())
+  username   String  @unique
+  password   String
+  email      String?
+  created_at DateTime  @default(now())
+  modified_at DateTime  @updatedAt
+  profile    Profile?
+  user_roles User_role[]
+}
+
+model User_role {
+  id      Int     @id @default(autoincrement())
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id Int
+  role    Mst_role @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  role_id Int
+}
+
+model Audit_log {
+  id          Int      @id @default(autoincrement())
+  user_id     Int?
+  action      String
+  table_name  String
+  record_id   Int?
+  old_value   String?
+  new_value   String?
+  created_at  DateTime @default(now())
+}
+
+model event_schedule {
+  id         Int      @id @default(autoincrement())
+  event_id   Int
+  start_time DateTime
+  end_time   DateTime
+  created_at DateTime @default(now())
+  modified_at DateTime @updatedAt
+  is_deleted Boolean  @default(false)
+
+  event Mst_event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+
+  @@index([event_id])
+}
+
+model event_performance {
+  id              Int      @id @default(autoincrement())
+  year            Int      // NEW ✅ To separate yearly registrations
+  registration    Ind_event_registration @relation(fields: [registration_id], references: [id], onDelete: Cascade)
+  registration_id Int
+  event           Mst_event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  event_id        Int
+  heat_number     Int?     // e.g., Heat 1, Heat 2
+  performance_1   Float?   // Heat Time (Running) OR Trial 1 Result (Field)
+  performance_2   Float?   // Final Time (Running) OR Trial 2 Result (Field)
+  performance_3   Float?   // NULL (Running) OR Trial 3 Result (Field)
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+}

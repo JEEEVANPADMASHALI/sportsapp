@@ -1,0 +1,24 @@
+# Local development overlay. Run with:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+# Deliberately NOT named docker-compose.override.yml so it is never auto-loaded on the server.
+services:
+  frontend:
+    environment: !override
+      # Browser calls http://localhost/api -> local nginx -> backend
+      - VITE_API_BASE_URL=http://localhost
+      - VITE_API_VERSION=/api
+      - VITE_DEBUG_MODE=true
+
+  backend:
+    # Use sports_backend/.env instead of the root .env values
+    env_file:
+      - ./sports_backend/.env
+    environment: !override
+      - NODE_ENV=development
+      - PORT=4000
+
+  nginx:
+    ports: !override
+      - "80:80"
+    volumes: !override
+      - ./nginx.local.conf:/etc/nginx/conf.d/default.conf:ro
