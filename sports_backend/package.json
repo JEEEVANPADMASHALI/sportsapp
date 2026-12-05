@@ -10,7 +10,8 @@
     "test:unit": "NODE_OPTIONS=--experimental-vm-modules jest --config jest.unit.config.cjs",
     "test:ci": "jest --ci --coverage --watchAll=false",
     "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "postinstall": "prisma generate"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

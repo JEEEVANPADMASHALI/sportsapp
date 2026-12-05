@@ -17,10 +17,14 @@ import viewerRoutes from './routes/viewerRoutes.js';
 dotenv.config();
 
 const isProd = process.env.NODE_ENV === 'production';
+const isVercel = !!process.env.VERCEL;
 if (!process.env.JWT_SECRET) {
   console.error('JWT_SECRET is not set; refusing to start.');
-  process.exit(1);
+  if (!isVercel) process.exit(1);
 }
+
+// Extra allowed origins (comma-separated), e.g. the Vercel frontend URL
+const extraOrigins = (process.env.CORS_ORIGINS || '').split(',').map(o => o.trim()).filter(Boolean);
 
 const app = express();
 // Behind nginx: use X-Forwarded-For so rate limiting is per client IP, not per proxy
@@ -39,6 +43,7 @@ const corsOptions = {
       'https://app.shettigarevents.com',
       'https://www.shettigarevents.com',
       'https://shettigarevents.com',
+      ...extraOrigins,
       ...(isProd ? [] : [
         'http://localhost',
         'http://localhost:80',
@@ -99,7 +104,11 @@ app.get('/', (req, res) => {
   res.json({ message: 'Sports Event Backend is running!' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-  if (!isProd) console.log(`API Documentation available at http://localhost:${PORT}/api-docs`);
-}); 
+if (!isVercel) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+    if (!isProd) console.log(`API Documentation available at http://localhost:${PORT}/api-docs`);
+  });
+}
+
+export default app; 
